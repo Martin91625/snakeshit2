@@ -3,7 +3,7 @@
 * Author: El Miri Martin
 * Copyright: 2026, El Miri Martin
 * Group: Szoft I/N
-* Date: 2026-05-22
+* Date: 2026-06-03
 * Github: https://github.com/Martin91625/
 * Licenc: MIT
 */
@@ -29,7 +29,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("mainScene"), 600, 400);
+        scene = new Scene(loadFXML("mainScene"), 600, 600);
         _scene = scene;
         stage.setScene(scene);
         _stage = stage;
@@ -40,7 +40,7 @@ public class App extends Application {
         try {
             trySetRoot(fxml);
         } catch (IOException e) {
-            e.printStackTrace();
+            // e.printStackTrace();
             System.err.println(e.getMessage() + "\nHiba az fxml fájl betöltése közben.");
         }
     }

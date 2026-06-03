@@ -1,3 +1,13 @@
+/*
+* File: GameSceneController.java
+* Author: El Miri Martin
+* Copyright: 2026, El Miri Martin
+* Group: Szoft I/N
+* Date: 2026-06-03
+* Github: https://github.com/Martin91625/
+* Licenc: MIT
+*/
+
 package com.example.controllers;
 
 import com.example.models.map.Cell;
@@ -21,33 +31,39 @@ public class GameSceneController {
     @FXML
     private Canvas gameCanvas;
     private GraphicsContext gc;
-    private final Color[] foodColors = {Color.PURPLE, Color.LIME, Color.RED, Color.BLUE, Color.YELLOW};
+    private final Color[] foodColors = {Color.PURPLE, Color.GREEN, Color.RED, Color.BLUE, Color.YELLOW};
+
+    private final Stage gameRootStage = com.example.App._stage;
+    private final Scene gameRootScene = com.example.App._scene;
+
     AnimationTimer at;
     double dt;
     double acc;
-    double td = 0.5;
+    final double td = 0.5;
 
     int squareSize = 30;
     int rowCount = 20;
     int colCount = 20;
+    int foodColorIndex = 0;
     Cell initPos = new Cell(0, 0);
     Snake snake = new Snake(initPos);
     SnakeMap map = new SnakeMap(rowCount, colCount);
     GameInstance game = new GameInstance(snake, map);
 
-    private final Stage gameRootStage = com.example.App._stage;
-    private final Scene gameRootScene = com.example.App._scene;
+    
 
     public void initialize() {
-        gameRootStage.setWidth(colCount * squareSize);
-        gameRootStage.setHeight(rowCount * squareSize + 20);
+        gameRootStage.setWidth(colCount  * squareSize);
+        gameRootStage.setHeight((rowCount + 1) * squareSize);
         gameCanvas.setWidth(colCount * squareSize);
         gameCanvas.setHeight(rowCount * squareSize);
+
         gc = gameCanvas.getGraphicsContext2D();
-        initEvent();
         game.setGameOver(false);
         game.setDirection(SnakeDirection.DIRECTION_RIGHT);
+        game.setNextDirection(SnakeDirection.DIRECTION_RIGHT);
         map.generateFoodPos();
+        initEvent();
         initGameLoop();
     }
 
@@ -55,14 +71,14 @@ public class GameSceneController {
         gameRootScene.setOnKeyPressed(e -> {
             SnakeDirection direction = game.getDirection();
             KeyCode key = e.getCode();
-            if(key == KeyCode.UP && direction != SnakeDirection.DIRECTION_DOWN) 
-                game.setDirection(SnakeDirection.DIRECTION_UP);
-            else if(key == KeyCode.DOWN && direction != SnakeDirection.DIRECTION_UP)
-                game.setDirection(SnakeDirection.DIRECTION_DOWN);
-            else if(key == KeyCode.LEFT && direction != SnakeDirection.DIRECTION_LEFT)
-                game.setDirection(SnakeDirection.DIRECTION_LEFT);
-            else if(key == KeyCode.RIGHT && direction != SnakeDirection.DIRECTION_RIGHT)
-                game.setDirection(SnakeDirection.DIRECTION_RIGHT);
+            if((key == KeyCode.UP || key == KeyCode.W)  && direction != SnakeDirection.DIRECTION_DOWN) 
+                game.setNextDirection(SnakeDirection.DIRECTION_UP);
+            else if((key == KeyCode.DOWN || key == KeyCode.S) && direction != SnakeDirection.DIRECTION_UP)
+                game.setNextDirection(SnakeDirection.DIRECTION_DOWN);
+            else if((key == KeyCode.LEFT || key == KeyCode.A) && direction != SnakeDirection.DIRECTION_LEFT)
+                game.setNextDirection(SnakeDirection.DIRECTION_LEFT);
+            else if((key == KeyCode.RIGHT || key == KeyCode.D) && direction != SnakeDirection.DIRECTION_RIGHT)
+                game.setNextDirection(SnakeDirection.DIRECTION_RIGHT);
         });
     }
 
@@ -104,21 +120,25 @@ public class GameSceneController {
     private void drawObjects() {
         int snakeNodeNum = snake.getSnakeBodyCells().size();
         int foodNum = 1;
+        if(game.foodIsEaten) {
+            foodColorIndex = (int)(Math.random() * foodColors.length);
+            game.foodIsEaten = false;
+        }
 
         for (int row = 0; row < rowCount; row++) {
 
             for (int col = 0; col < colCount; col++) {
 
-                if(map.getCells()[row][col].getCellType().equals(CellType.SNAKE) && snakeNodeNum > 0) {
+                if(map.getCells()[row][col].getCellType() == CellType.SNAKE && snakeNodeNum > 0) {
 
                     gc.setFill(Color.LIME);
                     gc.fillRect(row * squareSize, col * squareSize, squareSize, squareSize);
                     snakeNodeNum--;
                 }
 
-                if(map.getCells()[row][col].getCellType().equals(CellType.FOOD) && foodNum > 0) {
+                if(map.getCells()[row][col].getCellType() == CellType.FOOD && foodNum > 0) {
 
-                    gc.setFill(foodColors[(int)(Math.random() * foodColors.length)]);
+                    gc.setFill(foodColors[foodColorIndex]);
                     gc.fillRect(row * squareSize, col * squareSize, squareSize, squareSize);
                     foodNum--;
                 }

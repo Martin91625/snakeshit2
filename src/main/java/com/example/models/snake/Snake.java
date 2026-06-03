@@ -1,3 +1,13 @@
+/*
+* File: Snake.java
+* Author: El Miri Martin
+* Copyright: 2026, El Miri Martin
+* Group: Szoft I/N
+* Date: 2026-06-03
+* Github: https://github.com/Martin91625/
+* Licenc: MIT
+*/
+
 package com.example.models.snake;
 
 import java.util.LinkedList;
@@ -16,7 +26,7 @@ public class Snake {
         head.setCellType(CellType.SNAKE);
     }
 
-    public void grow() {snakeBodyCells.add(head);}
+    public void grow() {snakeBodyCells.add(1, head);}
 
     public void move(Cell nextCell) {
         Cell tail = snakeBodyCells.removeLast();

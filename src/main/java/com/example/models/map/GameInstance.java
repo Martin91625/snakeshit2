@@ -1,3 +1,13 @@
+/*
+* File: GameInstance.java
+* Author: El Miri Martin
+* Copyright: 2026, El Miri Martin
+* Group: Szoft I/N
+* Date: 2026-06-03
+* Github: https://github.com/Martin91625/
+* Licenc: MIT
+*/
+
 package com.example.models.map;
 
 import com.example.models.snake.Snake;
@@ -7,7 +17,9 @@ public class GameInstance {
     private Snake snake;
     private SnakeMap snakeMap;
     private SnakeDirection direction;
+    private SnakeDirection nextDirection;
     private boolean gameOver;
+    public boolean foodIsEaten = false;
 
     public GameInstance(Snake snake, SnakeMap snakeMap) {
         this.snake = snake;
@@ -31,6 +43,9 @@ public class GameInstance {
     }
     public void setDirection(SnakeDirection direction) {
         this.direction = direction;
+    }
+    public void setNextDirection(SnakeDirection nextDirection) {
+        this.nextDirection = nextDirection;
     }
     public boolean isGameOver() {
         return gameOver;
@@ -58,13 +73,27 @@ public class GameInstance {
         }
     }
 
+     public void applyNextDirection() {
+        if (
+            (direction.equals(SnakeDirection.DIRECTION_UP) && nextDirection.equals(SnakeDirection.DIRECTION_DOWN)) ||
+            (direction.equals(SnakeDirection.DIRECTION_DOWN) && nextDirection.equals(SnakeDirection.DIRECTION_UP)) ||
+            (direction.equals(SnakeDirection.DIRECTION_LEFT) && nextDirection.equals(SnakeDirection.DIRECTION_RIGHT)) ||
+            (direction.equals(SnakeDirection.DIRECTION_RIGHT) && nextDirection.equals(SnakeDirection.DIRECTION_LEFT))
+        ) {
+            return;
+        }
+        direction = nextDirection;
+    }
+
     public void update() {
+        applyNextDirection();
         if(!gameOver) {
             Cell nextCell = getNextCell(snake.getHead());
             if(snake.checkCrash(nextCell)) {
                 gameOver = true;
             } else {
                 if(nextCell.getCellType() == CellType.FOOD) {
+                    foodIsEaten = true;
                     snake.grow();
                     snakeMap.generateFoodPos();
                 }

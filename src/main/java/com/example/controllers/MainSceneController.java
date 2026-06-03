@@ -1,3 +1,13 @@
+/*
+* File: MainSceneController.java
+* Author: El Miri Martin
+* Copyright: 2026, El Miri Martin
+* Group: Szoft I/N
+* Date: 2026-06-03
+* Github: https://github.com/Martin91625/
+* Licenc: MIT
+*/
+
 package com.example.controllers;
 
 import javafx.fxml.FXML;
