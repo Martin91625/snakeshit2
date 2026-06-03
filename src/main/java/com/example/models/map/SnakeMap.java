@@ -1,11 +1,11 @@
 package com.example.models.map;
 
-public class Map {
+public class SnakeMap {
     
     final int ROW_COUNT, COL_COUNT;
     private Cell[][] cells;
 
-    public Map(int rowCount, int colCount) {
+    public SnakeMap(int rowCount, int colCount) {
         ROW_COUNT = rowCount;
         COL_COUNT = colCount;
         cells = new Cell[ROW_COUNT][COL_COUNT];
@@ -35,5 +35,6 @@ public class Map {
             col = (int)(Math.random() * COL_COUNT);
         } while (cells[row][col].getCellType() == CellType.SNAKE);
         cells[row][col].setCellType(CellType.FOOD);
+        System.out.println(row + " " + col);
     }
 }

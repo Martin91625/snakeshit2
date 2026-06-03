@@ -28,7 +28,8 @@ public class Snake {
 
     public boolean checkCrash(Cell nextCell) {
         for (Cell cell : snakeBodyCells) {
-            if(cell.equals(nextCell)) {
+            if(cell == nextCell) {
+                System.out.println("GAME OVER!");
                 return true;
             }
         }

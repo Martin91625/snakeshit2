@@ -4,15 +4,9 @@ import com.example.models.snake.Snake;
 
 public class GameInstance {
     
-    public static final int 
-        DIRECTION_RIGHT = 1,
-        DIRECTION_LEFT = -1,
-        DIRECTION_UP = 2,
-        DIRECTION_DOWN = -2;
-
     private Snake snake;
     private SnakeMap snakeMap;
-    private int direction;
+    private SnakeDirection direction;
     private boolean gameOver;
 
     public GameInstance(Snake snake, SnakeMap snakeMap) {
@@ -32,10 +26,10 @@ public class GameInstance {
     public void setMap(SnakeMap map) {
         this.snakeMap = map;
     }
-    public int getDirection() {
+    public SnakeDirection getDirection() {
         return direction;
     }
-    public void setDirection(int direction) {
+    public void setDirection(SnakeDirection direction) {
         this.direction = direction;
     }
     public boolean isGameOver() {
@@ -49,16 +43,19 @@ public class GameInstance {
         
         int row = currentPos.getRow();
         int col = currentPos.getCol();
-
         switch (direction) {
-            case DIRECTION_RIGHT -> col++;
-            case DIRECTION_LEFT -> col--;
-            case DIRECTION_UP -> row--;
-            case DIRECTION_DOWN -> row++;    
+            case DIRECTION_RIGHT -> row++;
+            case DIRECTION_LEFT -> row--;
+            case DIRECTION_UP -> col--;
+            case DIRECTION_DOWN -> col++;    
             default -> {}
         }
-        Cell nextCell = snakeMap.getCells()[row][col];
-        return nextCell;
+        try {
+            Cell nextCell = snakeMap.getCells()[row][col];  
+            return nextCell;  
+        } catch (ArrayIndexOutOfBoundsException e) {
+            return currentPos;
+        }
     }
 
     public void update() {
@@ -67,11 +64,12 @@ public class GameInstance {
             if(snake.checkCrash(nextCell)) {
                 gameOver = true;
             } else {
-                snake.move(nextCell);
-                if(nextCell.getCellType().equals(CellType.FOOD)) {
+                if(nextCell.getCellType() == CellType.FOOD) {
+                    System.out.println("KAJA");
                     snake.grow();
                     snakeMap.generateFoodPos();
                 }
+                snake.move(nextCell);
             }
         }
     }

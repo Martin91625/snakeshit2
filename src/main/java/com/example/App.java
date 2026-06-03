@@ -40,7 +40,7 @@ public class App extends Application {
         try {
             trySetRoot(fxml);
         } catch (IOException e) {
-            // e.printStackTrace();
+            e.printStackTrace();
             System.err.println(e.getMessage() + "\nHiba az fxml fájl betöltése közben.");
         }
     }
