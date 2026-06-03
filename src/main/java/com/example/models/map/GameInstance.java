@@ -65,7 +65,6 @@ public class GameInstance {
                 gameOver = true;
             } else {
                 if(nextCell.getCellType() == CellType.FOOD) {
-                    System.out.println("KAJA");
                     snake.grow();
                     snakeMap.generateFoodPos();
                 }

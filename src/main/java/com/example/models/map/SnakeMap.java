@@ -35,6 +35,5 @@ public class SnakeMap {
             col = (int)(Math.random() * COL_COUNT);
         } while (cells[row][col].getCellType() == CellType.SNAKE);
         cells[row][col].setCellType(CellType.FOOD);
-        System.out.println(row + " " + col);
     }
 }
