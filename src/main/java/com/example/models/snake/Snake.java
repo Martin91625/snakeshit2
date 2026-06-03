@@ -26,7 +26,7 @@ public class Snake {
         snakeBodyCells.addFirst(head);
     }
 
-    public boolean chechCrash(Cell nextCell) {
+    public boolean checkCrash(Cell nextCell) {
         for (Cell cell : snakeBodyCells) {
             if(cell.equals(nextCell)) {
                 return true;
@@ -50,5 +50,4 @@ public class Snake {
     public void setHead(Cell head) {
         this.head = head;
     }
-    
 }
