@@ -60,6 +60,7 @@ public class GameSceneController {
 
         gc = gameCanvas.getGraphicsContext2D();
         game.setGameOver(false);
+        game.setFoodIsEaten(false);
         game.setDirection(SnakeDirection.DIRECTION_RIGHT);
         game.setNextDirection(SnakeDirection.DIRECTION_RIGHT);
         map.generateFoodPos();

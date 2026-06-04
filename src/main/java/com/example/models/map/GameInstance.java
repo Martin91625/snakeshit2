@@ -19,7 +19,7 @@ public class GameInstance {
     private SnakeDirection direction;
     private SnakeDirection nextDirection;
     private boolean gameOver;
-    public boolean foodIsEaten = false;
+    public boolean foodIsEaten;
 
     public GameInstance(Snake snake, SnakeMap snakeMap) {
         this.snake = snake;
@@ -52,6 +52,14 @@ public class GameInstance {
     }
     public void setGameOver(boolean gameOver) {
         this.gameOver = gameOver;
+    }
+
+    public boolean isFoodIsEaten() {
+        return foodIsEaten;
+    }
+
+    public void setFoodIsEaten(boolean foodIsEaten) {
+        this.foodIsEaten = foodIsEaten;
     }
 
     private Cell getNextCell(Cell currentPos) {
