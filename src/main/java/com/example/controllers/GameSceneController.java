@@ -103,8 +103,7 @@ public class GameSceneController {
                 }
                 render();
             }
-        };
-        at.start();
+        }; at.start();
     }
 
     private void render() {
